@@ -1,0 +1,225 @@
+<div class="container principal">
+  <div class="row">
+    <div class="col-4">
+      
+    <p style="display: none;" id="id-date">{{Gatewa._id}}</p>
+
+      <br />
+      <br />
+      <br />
+       <form
+        method="post"
+        enctype="multipart/form-data"
+        class="formdbas-2"
+        id="formdba2"
+        onsubmit="return false"
+      >
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Nombre del
+            proyecto:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="proyecto"
+            aria-describedby="emailHelp"
+            value="{{Gatewa.proyecto}}"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Instancia:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="url_api"
+            aria-describedby="emailHelp"
+            value="{{Gatewa.url_api}}"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Token:</label>
+          <input
+            type="text"
+            class="form-control"
+            id="ApiKey"
+            aria-describedby="emailHelp"
+            value="{{Gatewa.apikeys}}"
+            required
+          />
+        </div>
+        <div>
+          <h6>URL media</h6>
+          <p class="ulr-img-render" id="url_media">{{Gatewa.url_imagen}}</p>
+        </div>
+        <div class="cheq">
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="tipor"
+              value="text"
+              id="imagen-btnr-texto"
+              checked
+            />
+            <label class="form-check-label" for="imagen-btnr-texto">
+              Texto
+            </label>
+          </div>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;</p>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              value="imgr"
+              name="tipor"
+              id="imagen-btnr-imagen"
+            />
+            <label class="form-check-label" for="imagen-btnr-imagen">
+              Imagen
+            </label>
+          </div>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;</p>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              value="vdeo"
+              name="tipor"
+              id="imagen-btnr-video"
+            />
+            <label class="form-check-label" for="imagen-btnr-video">
+              Video
+            </label>
+          </div>
+        </div>
+
+        <div id="noimg" class="mb-3">
+          <label for="formFileMultiple" class="form-label">Cargar imágenes</label>
+          <input
+            type="file"
+            id="video"
+            name="video"
+            class="form-control"
+            accept="image/*"
+          />
+        </div>
+        <div id="vdieo" class="mb-3">
+          <label for="formFileMultiple" class="form-label">Cargar video</label>
+          <input
+            type="file"
+            id="videos"
+            name="video"
+            class="form-control"
+            accept="video/*"
+          />
+        </div>
+
+        <div class="form-floating">
+          <p class="lead emoji-picker-container">
+            <textarea
+              class="form-control"
+              id="texto"
+              style="height: 100px"
+            >{{Gatewa.text}}</textarea>
+          </p>
+
+          <label for="floatingTextarea2">Texto</label>
+
+        </div>
+
+        <br />
+        <br />
+        <div class="btones">
+          <button
+            type="button"
+            id="btn-cancel"
+            onclick="irInicio()"
+            class="btn btn-primary btn-wid cancel"
+          >Salir</button>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;</p><p>&nbsp;&nbsp;&nbsp;&nbsp;</p><p
+          >&nbsp;&nbsp;&nbsp;&nbsp;</p>
+          <button
+            id="save"
+            type="submit"
+            class="senders-2 btn btn-wid btn btn-primary waves-effect waves-light"
+          >Guardar</button>
+          <button
+            id="btn-nuevo"
+            onclick="recargar()"
+            class="senders btn btn-wid btn-primary waves-effect waves-light"
+          >Nuevo</button>
+        </div>
+      </form>
+    </div>
+    <div class="col-8">
+      <br />
+      <br />
+      <br />
+
+      <div id="conimg">
+        <div class="bg-wa">
+          <div class="hed-bg"><h3 class="head-span">Vista previa</h3></div>
+          <div class="card cool" id="sin-img" style="width: 18rem;">
+            <img
+              class="imagen-wa"
+              id="img-camps"
+              src="{{Gatewa.url_imagen}}"
+              class="card-img-top"
+              alt="..."
+            />
+            <video class="video -wa" loop autoplay muted id="videoTag">
+              <source src="{{Gatewa.url_imagen}}" type="video/mp4" />
+              Tu navegador no soporta el elemento de video.
+            </video>
+
+            <div class="card-body">
+              <p id="caption" class="card-text">{{Gatewa.text}}</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      <div class="generater">
+        <div class="container cont-result">
+          <div class="row">
+            <div class="col">
+              <p class="p-titulo-codigo">Código:</p><br />
+
+              <div class="code-rest">
+                <h2 id="code-result">{{Gatewa.codigo}}</h2><button
+                  type="button"
+                  data-bs-container="body"
+                  data-bs-toggle="popover"
+                  data-bs-placement="top"
+                  data-bs-content="copiado!"
+                  id="copy-button"
+                ><i class="fa-solid fa-copy"></i></button>
+              </div>
+            </div>
+            <div class="col">
+              <div class="contenedor-des">
+                <div class="iner-tes"><p class="tit-p">Camapaña: </p>
+                  <p id="proyecto-d" class="des-p">{{Gatewa.proyecto}}</p>
+                </div>
+                <div class="iner-tes"><p class="tit-p">Token: </p>
+                  <p id="conexion-d" class="des-p"> {{Gatewa.apikeys}}</p>
+                </div>
+                <div class="iner-tes"><p class="tit-p">Tipo: </p>
+                  <p id="tipo-d" class="des-p">{{Gatewa.tipo_envio}}</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="dialog-generate"></div>
+    </div>
+
+  </div>
+</div>
+<script src="/js-editar"></script>
